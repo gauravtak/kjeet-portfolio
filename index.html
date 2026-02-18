@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Royal Threads — Karamjeet Singh</title>
+    <meta name="description" content="Fashion design portfolio by Karamjeet Singh — The Royal Threads collection." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --blush: #f2c9b8;
+            --warm: #e8b49a;
+            --dark: #1a1008;
+            --muted: #7a5c4a;
+            --light: #fdf5f0;
+            --accent: #c47a5a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 3rem;
+            background: rgba(253, 245, 240, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(196, 122, 90, 0.15);
+            transition: box-shadow 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 24px rgba(26, 16, 8, 0.08);
+        }
+
+        .nav-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .nav-brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(160deg, #fdf5f0 0%, #f5ddd1 60%, #eec8b2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 30%, rgba(196, 122, 90, 0.12) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 300;
+            line-height: 1.05;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 3rem;
+        }
+
+        .hero-cover {
+            width: min(820px, 92vw);
+            border-radius: 4px;
+            box-shadow: 0 32px 80px rgba(26, 16, 8, 0.18), 0 8px 24px rgba(26, 16, 8, 0.10);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .hero-cover:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 48px 100px rgba(26, 16, 8, 0.22), 0 12px 32px rgba(26, 16, 8, 0.12);
+        }
+
+        .scroll-hint {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-hint svg {
+            width: 20px;
+            opacity: 0.6;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        /* ── SECTION LABELS ── */
+        .section-label {
+            text-align: center;
+            padding: 5rem 2rem 2.5rem;
+        }
+
+        .section-label h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 300;
+            color: var(--dark);
+        }
+
+        .section-label p {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+
+        .divider {
+            width: 48px;
+            height: 1px;
+            background: var(--accent);
+            margin: 1rem auto 0;
+        }
+
+        /* ── GALLERY ── */
+        .gallery {
+            padding: 2rem 3rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Full-width single image */
+        .img-full {
+            width: 100%;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Two-column grid */
+        .img-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Three-column grid */
+        .img-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Asymmetric: 60/40 */
+        .img-grid-asym {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .img-grid-asym-rev {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Image card */
+        .img-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 3px;
+            background: #e8d5c8;
+            cursor: pointer;
+        }
+
+        .img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .img-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .img-card .badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(253, 245, 240, 0.9);
+            color: var(--accent);
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.7rem;
+            border-radius: 2px;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .img-card:hover .badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Full-width card keeps natural aspect ratio */
+        .img-full .img-card img {
+            height: auto;
+        }
+
+        /* Grid cards get a fixed height */
+        .img-grid-2 .img-card,
+        .img-grid-3 .img-card,
+        .img-grid-asym .img-card,
+        .img-grid-asym-rev .img-card {
+            height: 420px;
+        }
+
+        /* ── LIGHTBOX ── */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(26, 16, 8, 0.92);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            cursor: zoom-out;
+        }
+
+        #lightbox.active {
+            display: flex;
+        }
+
+        #lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 3px;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.25s ease;
+        }
+
+        #lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        #lightbox-close:hover {
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ── THANK YOU ── */
+        .thankyou {
+            padding: 2rem 3rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .thankyou .img-card {
+            height: auto;
+        }
+
+        .thankyou .img-card img {
+            height: auto;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(196, 122, 90, 0.2);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+
+        footer strong {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .gallery,
+            .thankyou {
+                padding: 1.5rem 1.5rem 4rem;
+            }
+
+            .img-grid-2,
+            .img-grid-asym,
+            .img-grid-asym-rev {
+                grid-template-columns: 1fr;
+            }
+
+            .img-grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .img-grid-2 .img-card,
+            .img-grid-3 .img-card,
+            .img-grid-asym .img-card,
+            .img-grid-asym-rev .img-card {
+                height: 300px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .img-grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .img-grid-2 .img-card,
+            .img-grid-3 .img-card {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <a class="nav-brand" href="#">The <span>Royal</span> Threads</a>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#development">Development</a></li>
+            <li><a href="#final">Final</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO — Image 1 (Cover) -->
+    <section class="hero">
+        <p class="hero-eyebrow">Fashion Design Portfolio</p>
+        <h1 class="hero-title">The <em>Royal</em> Threads</h1>
+        <p class="hero-sub">Karamjeet Singh</p>
+        <img class="hero-cover" src="images/1.png" alt="The Royal Threads — Cover" />
+        <div class="scroll-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+            Scroll to explore
+        </div>
+    </section>
+
+    <!-- OVERVIEW — Image 2 (Content) -->
+    <section id="overview">
+        <div class="section-label">
+            <h2>Contents</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery">
+            <div class="img-full">
+                <div class="img-card" onclick="openLightbox('images/2.png')">
+                    <img src="images/2.png" alt="Content Overview" loading="lazy" />
+                    <span class="badge">Contents</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESEARCH — Images 3–6 -->
+    <section id="research">
+        <div class="section-label">
+            <h2>Research &amp; Inspiration</h2>
+            <p>Brainstorming · Research Board · Inspiration Board · Mood Board</p>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery">
+
+            <!-- Image 3 — Brainstorming (full width) -->
+            <div class="img-full">
+                <div class="img-card" onclick="openLightbox('images/3.png')">
+                    <img src="images/3.png" alt="Brainstorming" loading="lazy" />
+                    <span class="badge">Brainstorming</span>
+                </div>
+            </div>
+
+            <!-- Images 4 & 5 — Research Board + Inspiration Board -->
+            <div class="img-grid-2">
+                <div class="img-card" onclick="openLightbox('images/4.png')">
+                    <img src="images/4.png" alt="Research Board" loading="lazy" />
+                    <span class="badge">Research Board</span>
+                </div>
+                <div class="img-card" onclick="openLightbox('images/5.png')">
+                    <img src="images/5.png" alt="Inspiration Board" loading="lazy" />
+                    <span class="badge">Inspiration Board</span>
+                </div>
+            </div>
+
+            <!-- Image 6 — Mood Board (full width) -->
+            <div class="img-full">
+                <div class="img-card" onclick="openLightbox('images/6.png')">
+                    <img src="images/6.png" alt="Mood Board" loading="lazy" />
+                    <span class="badge">Mood Board</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONCEPT — Images 7–10 -->
+    <section id="development">
+        <div class="section-label">
+            <h2>Concept &amp; Development</h2>
+            <p>Concept Board · Season Board · Fabric Board · Motif Development</p>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery">
+
+            <!-- Images 7 & 8 — Concept Board + Season Board -->
+            <div class="img-grid-2">
+                <div class="img-card" onclick="openLightbox('images/7.png')">
+                    <img src="images/7.png" alt="Concept Board" loading="lazy" />
+                    <span class="badge">Concept Board</span>
+                </div>
+                <div class="img-card" onclick="openLightbox('images/8.png')">
+                    <img src="images/8.png" alt="Season Board" loading="lazy" />
+                    <span class="badge">Season Board</span>
+                </div>
+            </div>
+
+            <!-- Images 9 & 10 — Fabric Board + Motif Development -->
+            <div class="img-grid-2">
+                <div class="img-card" onclick="openLightbox('images/9.png')">
+                    <img src="images/9.png" alt="Fabric Board" loading="lazy" />
+                    <span class="badge">Fabric Board</span>
+                </div>
+                <div class="img-card" onclick="openLightbox('images/10.png')">
+                    <img src="images/10.png" alt="Motif Development" loading="lazy" />
+                    <span class="badge">Motif Development</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ILLUSTRATIONS — Images 11–13 -->
+    <section id="illustrations">
+        <div class="section-label">
+            <h2>Illustrations &amp; Project Work</h2>
+            <p>Illustrations · Dubai Fashion Show · New York Fashion Show</p>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery">
+
+            <!-- Image 11 — Illustrations (full width) -->
+            <div class="img-full">
+                <div class="img-card" onclick="openLightbox('images/11.png')">
+                    <img src="images/11.png" alt="Illustrations" loading="lazy" />
+                    <span class="badge">Illustrations</span>
+                </div>
+            </div>
+
+            <!-- Images 12 & 13 — Dubai + New York -->
+            <div class="img-grid-2">
+                <div class="img-card" onclick="openLightbox('images/12.png')">
+                    <img src="images/12.png" alt="Dubai Fashion Show — Project Work" loading="lazy" />
+                    <span class="badge">Dubai Fashion Show</span>
+                </div>
+                <div class="img-card" onclick="openLightbox('images/13.png')">
+                    <img src="images/13.png" alt="New York Fashion Show — Project Work" loading="lazy" />
+                    <span class="badge">New York Fashion Show</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROTOTYPES — Images 14–17 -->
+    <section id="prototypes">
+        <div class="section-label">
+            <h2>Prototypes &amp; Sketches</h2>
+            <p>Muslin Prototype Sketch · Muslin Prototype · Final Garments Sketch · Final Garment</p>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery">
+
+            <!-- Images 14 & 15 — Muslin Prototype Sketch + Muslin Prototype -->
+            <div class="img-grid-asym">
+                <div class="img-card" onclick="openLightbox('images/14.png')">
+                    <img src="images/14.png" alt="Muslin Prototype Sketch" loading="lazy" />
+                    <span class="badge">Muslin Prototype Sketch</span>
+                </div>
+                <div class="img-card" onclick="openLightbox('images/15.png')">
+                    <img src="images/15.png" alt="Muslin Prototype" loading="lazy" />
+                    <span class="badge">Muslin Prototype</span>
+                </div>
+            </div>
+
+            <!-- Images 16 & 17 — Final Garments Sketch + Final Garment -->
+            <div class="img-grid-asym-rev">
+                <div class="img-card" onclick="openLightbox('images/16.png')">
+                    <img src="images/16.png" alt="Final Garments Sketch" loading="lazy" />
+                    <span class="badge">Final Garments Sketch</span>
+                </div>
+                <div class="img-card" onclick="openLightbox('images/17.png')">
+                    <img src="images/17.png" alt="Final Garment" loading="lazy" />
+                    <span class="badge">Final Garment</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FINAL COLLECTION — Images 18–23 -->
+    <section id="final">
+        <div class="section-label">
+            <h2>Final Collection</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery">
+
+            <!-- Images 18 & 19 -->
+            <div class="img-grid-2">
+                <div class="img-card" onclick="openLightbox('images/18.png')">
+                    <img src="images/18.png" alt="Final Collection — 18" loading="lazy" />
+                    <span class="badge">Collection</span>
+                </div>
+                <div class="img-card" onclick="openLightbox('images/19.png')">
+                    <img src="images/19.png" alt="Final Collection — 19" loading="lazy" />
+                    <span class="badge">Collection</span>
+                </div>
+            </div>
+
+            <!-- Images 20 & 21 & 22 -->
+            <div class="img-grid-3">
+                <div class="img-card" onclick="openLightbox('images/20.png')">
+                    <img src="images/20.png" alt="Final Collection — 20" loading="lazy" />
+                    <span class="badge">Collection</span>
+                </div>
+                <div class="img-card" onclick="openLightbox('images/21.png')">
+                    <img src="images/21.png" alt="Final Collection — 21" loading="lazy" />
+                    <span class="badge">Collection</span>
+                </div>
+                <div class="img-card" onclick="openLightbox('images/22.png')">
+                    <img src="images/22.png" alt="Final Collection — 22" loading="lazy" />
+                    <span class="badge">Collection</span>
+                </div>
+            </div>
+
+            <!-- Image 23 — full width -->
+            <div class="img-full">
+                <div class="img-card" onclick="openLightbox('images/23.png')">
+                    <img src="images/23.png" alt="Final Collection — 23" loading="lazy" />
+                    <span class="badge">Collection</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- THANK YOU — Image 24 -->
+    <section>
+        <div class="section-label">
+            <h2>Thank You</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="thankyou">
+            <div class="img-card" onclick="openLightbox('images/24.png')">
+                <img src="images/24.png" alt="Thank You" loading="lazy" />
+                <span class="badge">Thank You</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 <strong>Karamjeet Singh</strong> &nbsp;·&nbsp; The Royal Threads &nbsp;·&nbsp; Fashion Design
+            Portfolio</p>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button id="lightbox-close" aria-label="Close" onclick="closeLightbox()">✕</button>
+        <img id="lightbox-img" src="" alt="Enlarged view" />
+    </div>
+
+    <script>
+        // Navbar scroll shadow
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // Lightbox
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = src;
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function (e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Scroll-reveal fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.img-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(28px)';
+            card.style.transition = 'opacity 0.65s ease, transform 0.65s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+
+</html>
